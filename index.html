@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Dev Tools Installer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0d1117;
+      color: #c9d1d9;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 { color: #58a6ff; }
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      margin: 10px;
+      background-color: #238636;
+      color: white;
+      font-size: 16px;
+      text-decoration: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .btn:hover { background-color: #2ea043; }
+    .card {
+      background-color: #161b22;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 500px;
+      box-shadow: 0 0 10px #000;
+    }
+    .loading {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #58a6ff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dev Tools Installer</h1>
+
+  <div class="card">
+    <h2>Step 1: Install Python</h2>
+    <p>Click below to download Python 3.13.6 (64-bit).</p>
+    <a class="btn" id="downloadPy">Download Python 3.13.6</a>
+    <div class="loading" id="pyLoading"></div>
+  </div>
+
+  <div class="card">
+    <h2>Step 2: Install VS Code</h2>
+    <p>Once Python is ready, download VS Code.</p>
+    <a class="btn" id="downloadVS">Download VS Code</a>
+    <div class="loading" id="vsLoading"></div>
+  </div>
+
+  <script>
+    function fakeDownload(button, label, loadingEl, url) {
+      button.addEventListener('click', () => {
+        loadingEl.textContent = 'Starting download…';
+        setTimeout(() => loadingEl.textContent = `${label} download ready!`, 1500);
+        setTimeout(() => { window.open(url, '_blank'); loadingEl.textContent = ''; }, 2000);
+      });
+    }
+
+    fakeDownload(
+      document.getElementById('downloadPy'),
+      'Python 3.13.6',
+      document.getElementById('pyLoading'),
+      'https://www.python.org/ftp/python/3.13.6/python-3.13.6-amd64.exe'
+    );
+
+    fakeDownload(
+      document.getElementById('downloadVS'),
+      'VS Code',
+      document.getElementById('vsLoading'),
+      'https://update.code.visualstudio.com/latest/win32-x64-user/stable'
+    );
+  </script>
+</body>
+</html>
